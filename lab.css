@@ -401,3 +401,135 @@ html{overflow-y:scroll}
 
 /* Reserve a separate touch target beside the language control in collapsed navigation. */
 @media(max-width:1300px){.site-header :is(#hamburger,.site-native-menu){flex-shrink:0;margin-right:max(0px,calc(80px - var(--page-gutter)))}}
+
+/* Lab members: paired introduction sections. */
+.members-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:64px;margin-top:48px}
+.members-columns h2{margin-top:0}
+.members-columns .members-culture{padding-top:0}
+.members-columns p{font-size:var(--lead);line-height:1.75;color:var(--muted);margin-top:24px}
+@media(max-width:760px){.members-columns{grid-template-columns:1fr;gap:48px;margin-top:36px}.members-columns p{margin-top:22px}}
+
+/* Align the two members-page actions while allowing text to flow naturally. */
+.members-columns>section{display:flex;flex-direction:column;align-items:flex-start}
+.members-columns>section>:last-child{margin-top:auto;min-height:56px}
+.members-columns>section>p:last-of-type{margin-bottom:30px}
+.members-columns>section>.text-link:last-child{display:inline-flex;align-items:center}
+@media(max-width:760px){.members-columns>section>:last-child{margin-top:0}}
+
+/* Member profiles follow the research page's quiet surface and rounded corners. */
+.members-intro>.team-roster{margin-top:48px}
+.members-intro>.team-roster>h2{margin:0 0 24px;font-size:var(--subheading);line-height:1.25}
+.team-member{display:grid;grid-template-columns:260px minmax(0,1fr);gap:40px;align-items:center;padding:36px 40px;background:var(--surface);border-radius:26px}
+.member-portrait{width:260px;height:260px;max-width:100%;border-radius:50%;object-fit:cover;object-position:50% 38%;display:block;background:#fff}
+.member-info h3{font-size:var(--subheading);line-height:1.3}
+.member-role{color:var(--blue);font-size:var(--label);font-weight:500;margin-top:8px}
+.member-hobbies{font-size:var(--body);color:var(--muted);margin-top:20px;line-height:1.7}
+.members-intro>.team-roster+.members-columns{margin-top:72px}
+@media(max-width:760px){
+ .members-intro>.team-roster{margin-top:36px}
+ .members-intro>.team-roster>h2{margin-bottom:24px}
+ .team-member{grid-template-columns:168px minmax(0,1fr);gap:24px;padding:28px 24px}
+ .member-portrait{width:168px;height:168px}
+ .member-info h3{font-size:24px}.member-hobbies{margin-top:14px}
+ .members-intro>.team-roster+.members-columns{margin-top:56px}
+}
+@media(max-width:420px){.team-member{grid-template-columns:1fr;gap:22px}.member-portrait{width:192px;height:192px}}
+
+.members-intro>.team-roster>.staff-heading{color:var(--blue);font-size:var(--label);font-weight:700;letter-spacing:.02em;text-align:center;margin:0 0 24px;line-height:1.5}
+
+.team-member-panel{padding:28px 40px 36px;background:var(--surface);border-radius:26px}
+.team-member-panel>.staff-heading{color:var(--blue);font-size:var(--label);font-weight:700;letter-spacing:.02em;line-height:1.5;text-align:center;margin:0 0 28px}
+.team-member-panel>.team-member{padding:0;background:transparent;border-radius:0}
+@media(max-width:760px){.team-member-panel{padding:24px}.team-member-panel>.staff-heading{margin-bottom:24px}}
+
+.team-roster{display:grid;gap:24px}
+.member-education{margin-top:18px;color:var(--muted);font-size:var(--body);line-height:1.65}
+.member-education p+p{margin-top:6px}
+
+/* Doctoral members share one panel, with a portrait and biography per column. */
+.student-members{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 36px;padding:36px 40px;background:var(--surface);border-radius:26px}
+.student-members>.team-member-panel{min-width:0;padding:0;background:transparent;border-radius:0}
+.student-members .team-member{grid-template-columns:260px minmax(0,1fr);gap:24px;align-items:center}
+.student-members .member-portrait{width:260px;height:260px}
+.student-members .member-info{min-width:0}
+.student-members .member-info h3{font-size:24px}
+.student-members .member-education,.student-members .member-hobbies{font-size:var(--secondary)}
+@media(min-width:761px) and (max-width:1050px){.student-members{padding:28px;gap:36px 28px}.student-members .team-member{grid-template-columns:176px minmax(0,1fr);gap:18px}.student-members .member-portrait{width:176px;height:176px}}
+@media(max-width:760px){.student-members{grid-template-columns:1fr;padding:28px 24px;gap:36px}.student-members .team-member{grid-template-columns:168px minmax(0,1fr);gap:24px}.student-members .member-portrait{width:168px;height:168px}}
+@media(max-width:420px){.student-members .team-member{grid-template-columns:1fr;gap:22px}.student-members .member-portrait{width:192px;height:192px}}
+
+/* An open member roster with horizontal separators. */
+.team-roster>.team-member-panel{background:transparent;border-radius:0;padding:0 0 36px;border-bottom:1px solid var(--line)}
+.student-members{background:transparent;border-radius:0;padding:0;gap:0 36px}
+.student-members>.team-member-panel{padding:36px 0;border-bottom:1px solid var(--line)}
+@media(max-width:1050px) and (min-width:761px){.student-members{padding:0;gap:0 28px}}
+@media(max-width:760px){.team-roster>.team-member-panel{padding:0 0 28px}.student-members{padding:0;gap:0}.student-members>.team-member-panel{padding:28px 0}}
+
+.team-roster>.team-member-panel:first-child{border-top:1px solid var(--line);padding-top:36px}
+@media(max-width:760px){.team-roster>.team-member-panel:first-child{padding-top:28px}}
+
+/* Consistent text origins across staff and doctoral member rows. */
+.team-member,.student-members .team-member{align-items:start;gap:24px}
+.team-member .member-info{padding-top:8px}
+.member-info h3,.student-members .member-info h3{font-size:var(--subheading);line-height:1.3}
+@media(min-width:761px) and (max-width:1050px){.student-members .team-member{gap:18px}}
+@media(max-width:420px){.team-member,.student-members .team-member{gap:22px}.member-info h3,.student-members .member-info h3{font-size:24px}}
+
+/* Center each biography vertically beside its portrait. */
+.team-member,.student-members .team-member{align-items:center}
+.team-member .member-info{padding-top:0}
+
+.member-education p{margin-inline:0;padding-inline:0;text-indent:0;text-align:left}
+
+.education-entry{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:.3em;align-items:start}
+.education-entry+.education-entry{margin-top:10px}
+.education-label{grid-column:1;grid-row:1;white-space:nowrap}
+.education-school{grid-column:2;grid-row:1}
+.education-major{grid-column:2;margin-top:4px}
+html[lang="zh-CN"] .education-entry{column-gap:0}
+html[lang="en"] .education-entry{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}
+html[lang="en"] .education-label{white-space:normal}
+
+/* Enlarge these two portraits within the existing circular footprint. */
+.member-portrait[src*="xianglong-chen"],.member-portrait[src*="yachao-yan"]{transform:scale(1.12);clip-path:circle(44.642857% at 50% 50%)}
+
+.member-portrait[src*="xianglong-chen"]{transform:scale(1.22);clip-path:circle(40.983607% at 50% 50%)}
+
+/* Extend the final single-member row's separator across the roster. */
+.student-members>.team-member-panel:last-child:nth-child(odd){position:relative;border-bottom:0}
+.student-members>.team-member-panel:last-child:nth-child(odd)::after{content:"";position:absolute;left:0;bottom:0;width:calc(200% + 36px);height:1px;background:var(--line);pointer-events:none}
+@media(min-width:761px) and (max-width:1050px){.student-members>.team-member-panel:last-child:nth-child(odd)::after{width:calc(200% + 28px)}}
+@media(max-width:760px){.student-members>.team-member-panel:last-child:nth-child(odd)::after{width:100%}}
+
+/* English education details use full-width lines instead of narrow columns. */
+html[lang="en"] .member-education .education-entry{display:block}
+html[lang="en"] .member-education .education-label,
+html[lang="en"] .member-education .education-school,
+html[lang="en"] .member-education .education-major{display:block;white-space:normal;margin:0;padding:0}
+html[lang="en"] .member-education .education-entry+.education-entry{margin-top:12px}
+
+/* English profiles list the degree and subject, followed by the institution. */
+.education-degree{display:none}
+html[lang="en"] .member-education .education-label,
+html[lang="en"] .member-education .education-major{display:none}
+html[lang="en"] .member-education .education-degree,
+html[lang="en"] .member-education .education-school{display:block}
+
+/* One type scale and wrapping rule for every member profile. */
+.member-info h3,.student-members .member-info h3{font-size:var(--subheading);line-height:1.3;text-wrap:wrap;letter-spacing:-.02em}
+.member-info .member-role{font-size:var(--secondary);line-height:1.65;margin-top:8px}
+.member-info .member-education,.member-info .member-hobbies,
+.student-members .member-info .member-education,.student-members .member-info .member-hobbies{font-size:var(--secondary);line-height:1.65;letter-spacing:0;text-align:left;word-break:normal;overflow-wrap:normal;text-wrap:wrap}
+.member-info .member-education{margin-top:16px}
+.member-info .member-hobbies{margin-top:16px}
+.member-education .education-entry+.education-entry,
+html[lang="en"] .member-education .education-entry+.education-entry{margin-top:12px}
+.education-school,.education-major,.education-degree{font:inherit;letter-spacing:inherit;line-height:inherit;text-wrap:wrap}
+@media(max-width:420px){.member-info h3,.student-members .member-info h3{font-size:24px}}
+
+/* Each person owns the same portrait/text unit, including the staff member. */
+.team-roster>.team-member-panel>.team-member{width:calc((100% - 36px)/2);grid-template-columns:260px minmax(0,1fr);gap:24px}
+.team-member .member-info{width:100%;min-width:0}
+@media(min-width:761px) and (max-width:1050px){.team-roster>.team-member-panel>.team-member{width:calc((100% - 28px)/2);grid-template-columns:176px minmax(0,1fr);gap:18px}.team-roster>.team-member-panel .member-portrait{width:176px;height:176px}}
+@media(max-width:760px){.team-roster>.team-member-panel>.team-member{width:100%;grid-template-columns:168px minmax(0,1fr);gap:24px}}
+@media(max-width:420px){.team-roster>.team-member-panel>.team-member{grid-template-columns:1fr;gap:22px}}
