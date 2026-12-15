@@ -533,3 +533,51 @@ html[lang="en"] .member-education .education-entry+.education-entry{margin-top:1
 @media(min-width:761px) and (max-width:1050px){.team-roster>.team-member-panel>.team-member{width:calc((100% - 28px)/2);grid-template-columns:176px minmax(0,1fr);gap:18px}.team-roster>.team-member-panel .member-portrait{width:176px;height:176px}}
 @media(max-width:760px){.team-roster>.team-member-panel>.team-member{width:100%;grid-template-columns:168px minmax(0,1fr);gap:24px}}
 @media(max-width:420px){.team-roster>.team-member-panel>.team-member{grid-template-columns:1fr;gap:22px}}
+
+/* Keep portrait frames aligned and retain hair within each circular crop. */
+.member-photo-frame{width:260px;height:260px;border-radius:50%;overflow:hidden;background:#fff;align-self:start}
+.team-member,.student-members .team-member{align-items:start}
+.team-member .member-info{align-self:center}
+.member-photo-frame .member-portrait{width:100%;height:100%;max-width:none;object-fit:contain;object-position:50% 50%;border-radius:50%;transform:none;clip-path:circle(50% at 50% 50%);transform-origin:center}
+@media(min-width:761px) and (max-width:1050px){.member-photo-frame{width:176px;height:176px}}
+@media(max-width:760px){.member-photo-frame{width:168px;height:168px}}
+@media(max-width:420px){.member-photo-frame{width:192px;height:192px}}
+
+/* Individual framing balances head size while preserving hair and collars. */
+.member-photo-frame .member-portrait[src*="xianglong-chen"]{transform:scale(.94)}
+.member-photo-frame .member-portrait[src*="yachao-yan"]{transform:translateY(-6px) scale(1.1)}
+.member-photo-frame .member-portrait[src*="pulok"]{transform:translateY(6px) scale(.96)}
+
+/* White backing fills the circular crop around each full portrait. */
+.member-photo-frame{border-radius:50%;overflow:hidden;background:#fff}
+.member-photo-frame .member-portrait{border-radius:50%;clip-path:circle(50% at 50% 50%);background:#fff}
+
+.member-bilingual-name>span{display:block}
+.member-bilingual-name>span+span{margin-top:6px}
+
+/* Slightly fuller head-and-shoulder framing in the existing circular avatars. */
+.member-photo-frame .member-portrait{transform:scale(1.14)}
+.member-photo-frame .member-portrait[src*="xianglong-chen"]{transform:scale(1.04)}
+.member-photo-frame .member-portrait[src*="yachao-yan"]{transform:translateY(-6px) scale(1.33)}
+.member-photo-frame .member-portrait[src*="pulok"]{transform:translateY(20px) scale(1.18)}
+
+/* Align each portrait center with the center of its biography. */
+.team-member,.student-members .team-member{align-items:center}
+.member-photo-frame,.team-member .member-info{align-self:center}
+
+/* Enlarge the complete avatar while preserving its internal framing. */
+@media(min-width:1051px){
+ .member-photo-frame{width:290px;height:290px}
+ .team-roster>.team-member-panel>.team-member,.student-members .team-member{grid-template-columns:290px minmax(0,1fr)}
+}
+@media(min-width:761px) and (max-width:1050px){
+ .member-photo-frame{width:194px;height:194px}
+ .team-roster>.team-member-panel>.team-member,.student-members .team-member{grid-template-columns:194px minmax(0,1fr)}
+}
+@media(min-width:421px) and (max-width:760px){
+ .member-photo-frame{width:186px;height:186px}
+ .team-roster>.team-member-panel>.team-member,.student-members .team-member{grid-template-columns:186px minmax(0,1fr)}
+}
+@media(max-width:420px){.member-photo-frame{width:210px;height:210px}}
+
+.team-member .member-photo-frame .member-portrait{width:100%;height:100%}
