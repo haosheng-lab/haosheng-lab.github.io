@@ -557,7 +557,7 @@ html[lang="en"] .member-education .education-entry+.education-entry{margin-top:1
 
 /* Slightly fuller head-and-shoulder framing in the existing circular avatars. */
 .member-photo-frame .member-portrait{transform:scale(1.14)}
-.member-photo-frame .member-portrait[src*="xianglong-chen"]{transform:scale(1.04)}
+.member-photo-frame .member-portrait[src*="xianglong-chen"]{transform:scale(1.08)}
 .member-photo-frame .member-portrait[src*="yachao-yan"]{transform:translateY(-6px) scale(1.33)}
 .member-photo-frame .member-portrait[src*="pulok"]{transform:translateY(20px) scale(1.18)}
 
