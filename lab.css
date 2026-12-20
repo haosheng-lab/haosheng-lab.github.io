@@ -594,10 +594,10 @@ html[lang="en"] .member-education .education-entry+.education-entry{margin-top:1
 
 /* Join each two-column member row divider across the column gap. */
 @media(min-width:761px){
- .student-members>.team-member-panel:nth-child(odd):not(:last-child){position:relative}
- .student-members>.team-member-panel:nth-child(odd):not(:last-child)::before{content:"";position:absolute;left:100%;bottom:-1px;width:36px;height:1px;background:var(--line);pointer-events:none}
+ .student-members>.team-member-panel:nth-last-child(2):nth-child(odd){position:relative}
+ .student-members>.team-member-panel:nth-last-child(2):nth-child(odd)::before{content:"";position:absolute;left:100%;bottom:-1px;width:36px;height:1px;background:var(--line);pointer-events:none}
 }
-@media(min-width:761px) and (max-width:1050px){.student-members>.team-member-panel:nth-child(odd):not(:last-child)::before{width:28px}}
+@media(min-width:761px) and (max-width:1050px){.student-members>.team-member-panel:nth-last-child(2):nth-child(odd)::before{width:28px}}
 
 /* Match Zheng Luo’s head size to the other member portraits. */
 .member-photo-frame .member-portrait[src*="zheng-luo"]{transform:translate(8px,48px) scale(1.42)}
