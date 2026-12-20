@@ -587,10 +587,10 @@ html[lang="en"] .member-education .education-entry+.education-entry{margin-top:1
 .student-members>.team-member-panel>.team-member{width:100%}
 
 /* Interns form a separate member group using the established portrait grid. */
-.intern-section{margin-top:24px;min-width:0}
+.intern-section{margin-top:-24px;min-width:0}
 .members-intro .intern-section>h2{font-size:var(--section);line-height:1.2;margin:0 0 24px}
 .intern-members .member-education:empty{display:none}
-@media(max-width:760px){.intern-section{margin-top:16px}}
+@media(max-width:760px){.intern-section{margin-top:-24px}}
 
 /* Join each two-column member row divider across the column gap. */
 @media(min-width:761px){
@@ -620,4 +620,4 @@ html[lang="zh-CN"] .member-education .education-merged .education-school,
 html[lang="zh-CN"] .member-education .education-merged .education-major{padding-left:3em}
 
 /* Keep the English intern row spacing consistent with the preceding rows. */
-html[lang="en"] .intern-section{margin-top:0}
+html[lang="en"] .intern-section{margin-top:-24px}
