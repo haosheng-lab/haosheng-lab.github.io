@@ -585,3 +585,39 @@ html[lang="en"] .member-education .education-entry+.education-entry{margin-top:1
 /* Share a horizontal centerline across both members in each row. */
 .student-members>.team-member-panel{display:flex;align-items:center}
 .student-members>.team-member-panel>.team-member{width:100%}
+
+/* Interns form a separate member group using the established portrait grid. */
+.intern-section{margin-top:24px;min-width:0}
+.members-intro .intern-section>h2{font-size:var(--section);line-height:1.2;margin:0 0 24px}
+.intern-members .member-education:empty{display:none}
+@media(max-width:760px){.intern-section{margin-top:16px}}
+
+/* Join each two-column member row divider across the column gap. */
+@media(min-width:761px){
+ .student-members>.team-member-panel:nth-child(odd):not(:last-child){position:relative}
+ .student-members>.team-member-panel:nth-child(odd):not(:last-child)::before{content:"";position:absolute;left:100%;bottom:-1px;width:36px;height:1px;background:var(--line);pointer-events:none}
+}
+@media(min-width:761px) and (max-width:1050px){.student-members>.team-member-panel:nth-child(odd):not(:last-child)::before{width:28px}}
+
+/* Match Zheng Luo’s head size to the other member portraits. */
+.member-photo-frame .member-portrait[src*="zheng-luo"]{transform:translate(8px,48px) scale(1.42)}
+
+/* Slightly reduce Yanxingzi Ma’s portrait within the existing circle. */
+.member-photo-frame .member-portrait[src*="yanxingzi-ma"]{transform:scale(1.08)}
+
+/* Combined education uses three full-width, left-aligned lines. */
+.member-education .education-entry.education-merged{display:block}
+.member-education .education-merged .education-label,
+.member-education .education-merged .education-school,
+.member-education .education-merged .education-major{margin:0;padding:0;white-space:normal}
+html[lang="zh-CN"] .member-education .education-merged .education-label,
+html[lang="zh-CN"] .member-education .education-merged .education-school,
+html[lang="zh-CN"] .member-education .education-merged .education-major,
+html[lang="en"] .member-education .education-merged .education-major{display:block}
+
+/* Align combined institution and major with the hobby text after its label. */
+html[lang="zh-CN"] .member-education .education-merged .education-school,
+html[lang="zh-CN"] .member-education .education-merged .education-major{padding-left:3em}
+
+/* Keep the English intern row spacing consistent with the preceding rows. */
+html[lang="en"] .intern-section{margin-top:0}
